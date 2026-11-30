@@ -1,4 +1,4 @@
-// 計算・作図マニュアル ＆ 記述問題 模範解答集
+// 計算・作図マニュアル（全6パターンSVG図解付き）＆ 記述問題 模範解答集
 window.METHODS_DATA = {
   calcGuides: [
     {
@@ -8,6 +8,49 @@ window.METHODS_DATA = {
       html: `
         <div class="callout callout-warn">
           <strong>最大の罠：</strong>「<strong>偶数パリティ</strong>（R5/R6）」か「<strong>奇数パリティ</strong>（R7）」かを問題文で必ず確認！
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 165" width="620" height="160">
+            <text x="14" y="20" font-size="12" font-weight="700" fill="var(--svg-accent)">受信データ 0x2468（16bit = 元データ15bit + 最下位パリティ1bit、奇数パリティの例）</text>
+            <!-- 16bit boxes -->
+            <rect x="14" y="30" width="130" height="30" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="79" y="50" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--svg-stroke)">0 0 1 0</text>
+            <text x="79" y="74" text-anchor="middle" font-size="11" fill="var(--svg-muted)">2 (1が1個)</text>
+
+            <rect x="154" y="30" width="130" height="30" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="219" y="50" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--svg-stroke)">0 1 0 0</text>
+            <text x="219" y="74" text-anchor="middle" font-size="11" fill="var(--svg-muted)">4 (1が1個)</text>
+
+            <rect x="294" y="30" width="130" height="30" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="359" y="50" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--svg-stroke)">0 1 1 0</text>
+            <text x="359" y="74" text-anchor="middle" font-size="11" fill="var(--svg-muted)">6 (1が2個)</text>
+
+            <rect x="434" y="30" width="98" height="30" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="483" y="50" text-anchor="middle" font-size="13" font-family="JetBrains Mono" fill="var(--svg-stroke)">1 0 0</text>
+            <rect x="536" y="30" width="32" height="30" rx="5" fill="var(--err-bg)" stroke="var(--svg-danger)" stroke-width="1.8"/>
+            <text x="552" y="50" text-anchor="middle" font-size="13" font-weight="700" font-family="JetBrains Mono" fill="var(--svg-danger)">0</text>
+            <text x="500" y="74" text-anchor="middle" font-size="11" fill="var(--svg-muted)">8 (1が1個) / 右端=パリティ</text>
+
+            <!-- Arrow down -->
+            <text x="315" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">↓ 1の合計 = 5個（奇数→正常○） → 右端1bitを捨てて全体を1bit右シフト（左端に0を補う）</text>
+
+            <!-- Shifted 16bit boxes -->
+            <rect x="14" y="110" width="130" height="30" rx="5" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.5"/>
+            <text x="79" y="130" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="var(--svg-stroke)">0 0 0 1</text>
+            <text x="79" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">1</text>
+
+            <rect x="154" y="110" width="130" height="30" rx="5" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.5"/>
+            <text x="219" y="130" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="var(--svg-stroke)">0 0 1 0</text>
+            <text x="219" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">2</text>
+
+            <rect x="294" y="110" width="130" height="30" rx="5" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.5"/>
+            <text x="359" y="130" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="var(--svg-stroke)">0 0 1 1</text>
+            <text x="359" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">3</text>
+
+            <rect x="434" y="110" width="134" height="30" rx="5" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.5"/>
+            <text x="501" y="130" text-anchor="middle" font-size="13" font-family="JetBrains Mono" font-weight="700" fill="var(--svg-stroke)">0 1 0 0</text>
+            <text x="501" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">4  ⇒ 元データ 0x1234</text>
+          </svg>
         </div>
         <h4>解く手順（4ステップ）</h4>
         <ol class="step-list">
@@ -21,12 +64,6 @@ window.METHODS_DATA = {
           <li><strong>正常の場合のみ、最下位1bit（パリティビット）を取り除き、1bit右にシフト</strong>して左端に <code>0</code> を補う（＝15bitの元データにする）。</li>
           <li>右から4bitずつ区切って<strong>16進数に戻す</strong>（先頭に <code>0x</code> を付ける）。</li>
         </ol>
-        <div class="formula-box">【例：R7 I. 0x2468（15bit + 最下位1bit、奇数パリティ）】
-① 2進展開： 0010 0100 0110 1000
-② 1の個数： 1 + 1 + 2 + 1 = 5個（奇数なので正常 ○！）
-③ 最下位1bit(0)を除去して右1bitシフト（＝2で割るのと同じ！）：
-   (0)001 0010 0011 0100
-④ 16進数化： 0x1234  ← 検算：0x2468 ÷ 2 = 0x1234！（偶数の16進数は各桁半分にするだけで検算可）</div>
         <div class="callout callout-ok">
           <strong>超高速検算ワザ：</strong>最下位1bitを削って右シフトするのは、数学的には<strong>整数を2で割って切り捨てる（<code>値 >> 1</code>）</strong>のと同じ！16進数のまま <code>÷ 2</code> して検算すれば絶対にミスしません。
         </div>
@@ -37,6 +74,44 @@ window.METHODS_DATA = {
       title: '2. 伝送時間・往復伝搬遅延・最小フレームサイズ',
       badge: 'R5・R6出題 / 第1・3・4回',
       html: `
+        <div class="svg-box">
+          <svg viewBox="0 0 600 185" width="580" height="178">
+            <text x="300" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">なぜ「往復伝搬遅延 2τ」が必要？（CSMA/CD 衝突検知のタイムチャート）</text>
+            <!-- Terminals -->
+            <rect x="60" y="28" width="76" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="98" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">端末 A</text>
+            <rect x="440" y="28" width="76" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="478" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">端末 B</text>
+
+            <!-- Distance arrow -->
+            <line x1="145" y1="40" x2="430" y2="40" stroke="var(--svg-muted)" stroke-dasharray="4,3" stroke-width="1.2"/>
+            <text x="288" y="36" text-anchor="middle" font-size="11" fill="var(--svg-muted)">ケーブル総延長 L（片道伝搬時間 τ）</text>
+
+            <!-- Timelines -->
+            <line x1="98" y1="52" x2="98" y2="174" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <line x1="478" y1="52" x2="478" y2="174" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+
+            <!-- Signal A -> B -->
+            <line x1="98" y1="68" x2="470" y2="112" stroke="var(--svg-accent)" stroke-width="2.5"/>
+            <text x="290" y="82" text-anchor="middle" font-size="11" fill="var(--svg-accent)" font-weight="600">① Aが送信開始（片道 τ でBへ到達）</text>
+
+            <!-- Collision at B -->
+            <circle cx="478" cy="112" r="7" fill="var(--err-bg)" stroke="var(--svg-danger)" stroke-width="2"/>
+            <text x="492" y="116" font-size="11" font-weight="700" fill="var(--svg-danger)">衝突！</text>
+
+            <!-- Jam signal B -> A -->
+            <line x1="470" y1="115" x2="104" y2="158" stroke="var(--svg-danger)" stroke-width="2.5" stroke-dasharray="5,3"/>
+            <text x="290" y="148" text-anchor="middle" font-size="11" fill="var(--svg-danger)" font-weight="600">② 衝突検知信号が戻る（さらに片道 τ）</text>
+
+            <!-- 2 tau bracket -->
+            <line x1="72" y1="68" x2="72" y2="158" stroke="var(--svg-accent)" stroke-width="2"/>
+            <line x1="66" y1="68" x2="78" y2="68" stroke="var(--svg-accent)" stroke-width="2"/>
+            <line x1="66" y1="158" x2="78" y2="158" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="62" y="110" text-anchor="end" font-size="12" font-weight="700" fill="var(--svg-accent)">往復 2τ</text>
+            <text x="62" y="125" text-anchor="end" font-size="10" fill="var(--svg-muted)">この間ずっと</text>
+            <text x="62" y="138" text-anchor="end" font-size="10" fill="var(--svg-muted)">送信継続！</text>
+          </svg>
+        </div>
         <h4>絶対に覚える基本公式</h4>
         <div class="formula-box">① 伝送時間 [s] = データ量 [bit] ÷ 伝送速度 [bit/s]
    ※ データが byte 表記のときは必ず「× 8」して bit に直す！
@@ -68,6 +143,34 @@ window.METHODS_DATA = {
       title: '3. IPv4 クラス判定・CIDRサブネット計算・IPv6省略',
       badge: 'R5・R6・R7 全年出題',
       html: `
+        <div class="svg-box">
+          <svg viewBox="0 0 620 150" width="600" height="145">
+            <text x="12" y="18" font-size="12" font-weight="700" fill="var(--svg-accent)">IPv4（32bit）の構造とCIDR「/n」のイメージ</text>
+            <!-- CIDR bar -->
+            <rect x="12" y="28" width="420" height="32" rx="5" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="222" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-accent)">ネットワーク部（プレフィックス長 n bit）</text>
+            <rect x="436" y="28" width="172" height="32" rx="5" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.8"/>
+            <text x="522" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--svg-stroke)">ホスト部 (32 - n) bit</text>
+
+            <!-- Example /26 blocks -->
+            <text x="12" y="84" font-size="12" font-weight="700" fill="var(--svg-stroke)">例：203.0.113.20 /26（ホスト部 32-26 = 6bit → 1ブロック 2⁶ = 64個ずつ4分割！）</text>
+            <rect x="12" y="94" width="144" height="44" rx="5" fill="var(--ok-bg)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="84" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">.0 〜 .63（該当！）</text>
+            <text x="84" y="129" text-anchor="middle" font-size="10.5" fill="var(--svg-accent)">NW=.0 / BC=.63</text>
+
+            <rect x="164" y="94" width="144" height="44" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="236" y="112" text-anchor="middle" font-size="11.5" fill="var(--svg-muted)">.64 〜 .127</text>
+            <text x="236" y="129" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">NW=.64 / BC=.127</text>
+
+            <rect x="316" y="94" width="144" height="44" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="388" y="112" text-anchor="middle" font-size="11.5" fill="var(--svg-muted)">.128 〜 .191</text>
+            <text x="388" y="129" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">NW=.128 / BC=.191</text>
+
+            <rect x="468" y="94" width="140" height="44" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.3"/>
+            <text x="538" y="112" text-anchor="middle" font-size="11.5" fill="var(--svg-muted)">.192 〜 .255</text>
+            <text x="538" y="129" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">NW=.192 / BC=.255</text>
+          </svg>
+        </div>
         <h4>① クラス判定（第1オクテットの値だけで即決！）</h4>
         <div class="table-wrap">
           <table class="data-table compact">
@@ -87,13 +190,7 @@ window.METHODS_DATA = {
   （※ NWアドレス[全0] と ブロードキャストアドレス[全1] の2個を除く！）
 
 【例：R7 問4(3)B】 192.168.0.0/23
-・h = 32 - 23 = 9 bit
-・使用可能ホスト数 = 2⁹ - 2 = 512 - 2 = 510個（○！）
-
-【例：第6回 問2】 203.0.113.20/26
-・h = 32 - 26 = 6 bit → ブロック幅 2⁶ = 64個（0〜63, 64〜127, 128〜191, 192〜255）
-・20は「0〜63」の範囲なので：
-  NWアドレス = 203.0.113.0、ブロードキャスト = 203.0.113.63、ホスト数 = 64 - 2 = 62個</div>
+・h = 32 - 23 = 9 bit → 使用可能ホスト数 = 2⁹ - 2 = 512 - 2 = 510個（○！）</div>
         <h4>③ IPv6 省略ルールの鉄則</h4>
         <ul class="step-list">
           <li>各ブロック（16bit＝4桁）の<strong>先頭の0</strong>は省略できる（<code>0db8 → db8</code>、<code>0000 → 0</code>）。</li>
@@ -108,29 +205,67 @@ window.METHODS_DATA = {
       html: `
         <div class="callout callout-warn">
           <strong>超重要（この講義独自のコスト計算ルール）：</strong><br>
-          第5回スライド p.33「インタフェースを通過するごとに加算」に従い、<strong>ルートブリッジの出口ポートも含め、通過するすべてのポートのコストを合計</strong>します！（例：BR1のポート5 → BR2のポート10 ならコスト = <code>5 + 10 = 15</code>）。
+          第5回スライド p.33「インタフェースを通過するごとに加算」に従い、<strong>ルートブリッジの出口ポートも含め、通過するすべてのポートのコストを合計</strong>します！
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 640 185" width="620" height="180">
+            <text x="160" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">① コストの足し方（通過する全ポートを加算！）</text>
+            <!-- Mini topology showing port cost addition -->
+            <rect x="20" y="42" width="76" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="58" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">BR1(ルート)</text>
+            <text x="82" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-danger)">10</text>
+            <line x1="96" y1="64" x2="148" y2="64" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <!-- LAN2 vertical -->
+            <line x1="148" y1="30" x2="148" y2="155" stroke="var(--svg-accent)" stroke-width="3"/>
+            <text x="148" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">LAN2</text>
+
+            <!-- BR2 -->
+            <line x1="148" y1="64" x2="195" y2="64" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <rect x="195" y="42" width="90" height="44" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="240" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">BR2</text>
+            <text x="210" y="79" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-danger)">10</text>
+            <text x="270" y="79" text-anchor="middle" font-size="11" fill="var(--svg-muted)">30</text>
+            <text x="240" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">10 + 10 = 20 (RP)</text>
+
+            <!-- BR3 -->
+            <line x1="148" y1="132" x2="195" y2="132" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <rect x="195" y="110" width="90" height="44" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="240" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">BR3</text>
+            <text x="210" y="147" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-danger)">20</text>
+            <text x="270" y="147" text-anchor="middle" font-size="11" fill="var(--svg-muted)">10</text>
+            <text x="240" y="170" text-anchor="middle" font-size="11" fill="var(--svg-muted)">10 + 20 = 30 (RP)</text>
+
+            <!-- Divider -->
+            <line x1="330" y1="15" x2="330" y2="175" stroke="var(--border-strong)" stroke-dasharray="4,4"/>
+
+            <!-- Step 2: Representative & Block -->
+            <text x="485" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">② 代表ブリッジ決定と不要ポートのブロック</text>
+            <rect x="355" y="42" width="76" height="40" rx="6" fill="var(--ok-bg)" stroke="var(--ok-border)" stroke-width="1.8"/>
+            <text x="393" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">BR2 (20)</text>
+            <text x="393" y="75" text-anchor="middle" font-size="10" fill="var(--svg-accent)">LAN3代表!</text>
+
+            <rect x="355" y="114" width="76" height="40" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="393" y="138" text-anchor="middle" font-size="11.5" fill="var(--svg-stroke)">BR3 (30)</text>
+
+            <line x1="431" y1="62" x2="500" y2="62" stroke="var(--svg-accent)" stroke-width="2.5"/>
+            <text x="466" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="var(--svg-accent)">指定ポート</text>
+
+            <line x1="431" y1="134" x2="500" y2="134" stroke="var(--svg-danger)" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="466" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="var(--svg-danger)">×</text>
+            <text x="466" y="155" text-anchor="middle" font-size="10" fill="var(--svg-danger)">ブロック</text>
+
+            <line x1="500" y1="35" x2="500" y2="160" stroke="var(--svg-accent)" stroke-width="3"/>
+            <text x="510" y="100" font-size="12" font-weight="700" fill="var(--svg-accent)">LAN3</text>
+            <text x="510" y="118" font-size="10.5" fill="var(--svg-muted)">BR2の方がコスト小</text>
+            <text x="510" y="132" font-size="10.5" fill="var(--svg-muted)">(20 &lt; 30) なので</text>
+            <text x="510" y="146" font-size="10.5" fill="var(--svg-muted)">BR3側を遮断！</text>
+          </svg>
         </div>
         <ol class="step-list">
-          <li><strong>ルートブリッジ決定</strong>：問題文で指定される（例：BR1）。指定がなければプライオリティ値が最小のブリッジ（同値ならMAC最小）。ルートブリッジに接続するLANの代表ブリッジは必ずルートブリッジ自身。</li>
-          <li><strong>各ブリッジの各ポートからルートまでのコストを計算</strong>：
-            <ul>
-              <li>ルートに近いLANから順に、<strong>通過する全ポートのコストを足し上げる</strong>。</li>
-              <li>各ブリッジで<strong>コストが最小になるポート</strong>を <strong>ルートポート</strong> に決定（同コストならポート番号が小さい方）。</li>
-            </ul>
-          </li>
-          <li><strong>各LAN（セグメント）の代表ブリッジを決定</strong>：
-            <ul>
-              <li>そのLANに接続しているブリッジの中で、<strong>ルートポートのコストが最小のブリッジ</strong>を代表ブリッジにする（同値ならプライオリティが高い＝値が小さい方）。</li>
-              <li>代表ブリッジがそのLANに接続するポートを <strong>指定ポート</strong> にする。</li>
-            </ul>
-          </li>
-          <li><strong>不要ポートをブロックし、木構造を描く</strong>：
-            <ul>
-              <li>ルートポートと指定ポート以外のポートをすべて切断（ブロック）。</li>
-              <li>ルートブリッジを最上段に置き、各LAN・各ブリッジ・端末（X, Y等）の親子関係を木構造で描く！</li>
-              <li><strong>落とし穴チェック</strong>：端末（XやY）がどのLANに属するか忘れずに描く！また、下流のブリッジ（BR4など）がどのLAN経由で最小コストになるか必ず両ルート比較する！</li>
-            </ul>
-          </li>
+          <li><strong>ルートブリッジ決定</strong>：指定されたブリッジ（指定がなければプライオリティ値が最小、同値ならMAC最小）。ルートに接続するLANの代表はルート自身。</li>
+          <li><strong>各ブリッジのルートポート（RP）決定</strong>：ルートに近いLANから順に、<strong>通過する全ポートのコストを足し上げ</strong>、最小コストのポートをRPに決定。</li>
+          <li><strong>各LANの代表ブリッジ決定</strong>：そのLANに接続するブリッジのうち、<strong>RPコストが最小のブリッジ</strong>を代表にし、そのポートを指定ポートにする。</li>
+          <li><strong>不要ポートをブロックし木構造を描く</strong>：RPと指定ポート以外を切断。ルートを最上段にして、各LAN・ブリッジ・端末（X, Y等）を漏れなく描く！</li>
         </ol>
       `
     },
@@ -139,19 +274,55 @@ window.METHODS_DATA = {
       title: '5. RIP 障害時のルーティングテーブル変化 ＆ Poisoned Reverse',
       badge: 'R6出題 / 第7回',
       html: `
+        <div class="svg-box">
+          <svg viewBox="0 0 640 165" width="620" height="160">
+            <text x="155" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-danger)">通常RIP（ループ・遅い収束が発生）</text>
+            <rect x="20" y="52" width="54" height="30" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="47" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">#5</text>
+            <rect x="130" y="52" width="54" height="30" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="157" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">#6</text>
+            <rect x="240" y="52" width="58" height="30" rx="14" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="1.6"/>
+            <text x="269" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">宛先NW</text>
+
+            <line x1="74" y1="67" x2="130" y2="67" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <line x1="184" y1="67" x2="240" y2="67" stroke="var(--svg-danger)" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="212" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="var(--svg-danger)">×</text>
+
+            <path d="M55,90 Q102,118 148,90" fill="none" stroke="var(--svg-danger)" stroke-width="1.8"/>
+            <text x="102" y="122" text-anchor="middle" font-size="10.5" fill="var(--svg-danger)">#5「さっき距離1で行けたよ！」</text>
+            <text x="155" y="142" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">→ #6が勘違いして#5経由(距離2)に更新</text>
+            <text x="155" y="156" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">→ 互いに距離を増やし合う(無限カウント)</text>
+
+            <line x1="320" y1="12" x2="320" y2="158" stroke="var(--border-strong)" stroke-dasharray="4,4"/>
+
+            <text x="480" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">Poisoned Reverse（即座にループ防止！）</text>
+            <rect x="345" y="52" width="54" height="30" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="372" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">#5</text>
+            <rect x="455" y="52" width="54" height="30" rx="6" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.6"/>
+            <text x="482" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-stroke)">#6</text>
+            <rect x="565" y="52" width="58" height="30" rx="14" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="1.6"/>
+            <text x="594" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">宛先NW</text>
+
+            <line x1="399" y1="67" x2="455" y2="67" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <line x1="509" y1="67" x2="565" y2="67" stroke="var(--svg-danger)" stroke-width="2" stroke-dasharray="4,3"/>
+            <text x="537" y="73" text-anchor="middle" font-size="18" font-weight="700" fill="var(--svg-danger)">×</text>
+
+            <path d="M380,90 Q427,118 473,90" fill="none" stroke="var(--svg-accent)" stroke-width="2"/>
+            <text x="427" y="122" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--svg-accent)">#5「君(#6)経由だから距離 u(16) で返す！」</text>
+            <text x="480" y="142" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">→ #6は#5を頼らずすぐ別経路を探せる</text>
+            <text x="480" y="156" text-anchor="middle" font-size="10.5" fill="var(--svg-muted)">→ 収束が劇的に速くなる！</text>
+          </svg>
+        </div>
         <h4>表を埋めるルール（通常RIP）</h4>
         <ol class="step-list">
-          <li><strong>障害発生直後</strong>：ダウンしたリンクに直接つながっているルータ（かつそのリンク経由で宛先へ行っていたルータ）の Metric を <code>u</code>（到達不可）、Next hop を <code>-</code> にする。他は元のまま。</li>
+          <li><strong>障害発生直後</strong>：ダウンしたリンク経由で宛先へ行っていたルータのみ Metric を <code>u</code>、Next hop を <code>-</code> にする。</li>
           <li><strong>1回目・2回目・3回目…（同時更新！）</strong>：
             <ul>
-              <li>各ルータは、<strong>直前のステップ（1つ左の列）</strong>の隣接ルータのMetricを受け取り、そこに「隣接リンクのコスト（通常ホップ数+1、問題で指定があればそのネットワークのMetric）」を足す。</li>
-              <li><strong>ポイント</strong>：同じステップ内で新しく計算した値を使ってはいけない！必ず<strong>1つ前の列の値</strong>を使う。</li>
-              <li>現在のNext hopから「u（到達不可）」または「悪化したMetric」が届いた場合、その経路はいったん更新・再計算し、他の隣接ルータからの経路（最小Metricのもの）があればそちらに切り替える。</li>
+              <li>必ず<strong>1つ左の列（直前ステップ）</strong>の値だけを見て計算する（同じ列の新しい値は使わない！）。</li>
+              <li>各隣接ルータの値 ＋ リンクのMetric（通常+1、指定があればNWのMetric）を比較し、最小の経路を採用。</li>
             </ul>
           </li>
         </ol>
-        <h4>Poisoned Reverse を導入した場合</h4>
-        <p>「ルータAがルータBを経由して宛先へ行っているとき、AからBへは『宛先への距離は <code>u (16)</code> である』と嘘を教える」ルール。これにより、障害時にBがAの古い情報を信じてループする現象を防ぎ、収束が早くなる（R6問4(4)C：2回で収束）。</p>
       `
     },
     {
@@ -159,20 +330,73 @@ window.METHODS_DATA = {
       title: '6. OSPF ダイクストラ法（SPT構築）＆ LSA Type-1',
       badge: 'R6・R7出題 / 第7回',
       html: `
+        <div class="svg-box">
+          <svg viewBox="0 0 640 160" width="620" height="155">
+            <!-- Left: Graph -->
+            <text x="105" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">① 元のネットワーク図</text>
+            <rect x="20" y="34" width="44" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="42" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#1</text>
+            <rect x="140" y="34" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="162" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#4</text>
+            <rect x="20" y="114" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="42" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#2</text>
+            <rect x="140" y="114" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="162" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#5</text>
+
+            <line x1="64" y1="46" x2="140" y2="46" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="102" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">3</text>
+            <line x1="42" y1="58" x2="42" y2="114" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="31" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">1</text>
+            <line x1="64" y1="126" x2="140" y2="126" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="102" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">1</text>
+            <line x1="162" y1="58" x2="162" y2="114" stroke="var(--svg-stroke)" stroke-width="1.8"/>
+            <text x="174" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="var(--svg-accent)">1</text>
+
+            <!-- Arrow 1 -->
+            <text x="212" y="88" text-anchor="middle" font-size="18" fill="var(--svg-muted)">→</text>
+
+            <!-- Center: Candidate List -->
+            <text x="325" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">② 候補リスト(CL)で最小を選ぶ</text>
+            <rect x="236" y="30" width="180" height="114" rx="7" fill="var(--svg-node)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <text x="246" y="50" font-size="11" fill="var(--svg-stroke)">1) #1確定 → CL: #2(1), #4(3)</text>
+            <text x="246" y="70" font-size="11" fill="var(--svg-stroke)">2) 最小#2確定 → #5(1+1=2)追加</text>
+            <text x="246" y="90" font-size="11" fill="var(--svg-stroke)">3) 最小#5確定 → #4(2+1=3)</text>
+            <text x="246" y="110" font-size="11" fill="var(--svg-accent)" font-weight="700">※ より小さい値なら上書き！</text>
+            <text x="246" y="130" font-size="11" fill="var(--svg-stroke)">4) #4確定 → 全ノード完了</text>
+
+            <!-- Arrow 2 -->
+            <text x="442" y="88" text-anchor="middle" font-size="18" fill="var(--svg-muted)">→</text>
+
+            <!-- Right: SPT & LSA -->
+            <text x="540" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--svg-accent)">③ 完成SPT（辺コストも記入）</text>
+            <rect x="518" y="30" width="44" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--svg-accent)" stroke-width="1.8"/>
+            <text x="540" y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#1</text>
+
+            <line x1="528" y1="54" x2="492" y2="78" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="502" y="68" font-size="11" font-weight="700" fill="var(--svg-accent)">1</text>
+            <line x1="552" y1="54" x2="588" y2="78" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="578" y="68" font-size="11" font-weight="700" fill="var(--svg-accent)">3</text>
+
+            <rect x="470" y="78" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="492" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#2</text>
+            <rect x="566" y="78" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="588" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#4</text>
+
+            <line x1="492" y1="102" x2="492" y2="124" stroke="var(--svg-stroke)" stroke-width="2"/>
+            <text x="502" y="118" font-size="11" font-weight="700" fill="var(--svg-accent)">1</text>
+            <rect x="470" y="124" width="44" height="24" rx="5" fill="var(--svg-node)" stroke="var(--svg-stroke)" stroke-width="1.5"/>
+            <text x="492" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--svg-stroke)">#5</text>
+          </svg>
+        </div>
         <h4>SPT（最短パス木）の作り方（候補リストCL法）</h4>
         <ol class="step-list">
           <li><strong>初期化</strong>：起点ルータ（例：#1）をSPTに追加（距離0）。候補リスト（CL）は空。</li>
-          <li><strong>候補リスト更新</strong>：いまSPTに追加したノードから直接つながる未確定ノードWについて、<code>ルートからの累積コスト</code> を計算。
-            <ul>
-              <li>CLにWがなければ <code>(経路, 累積コスト)</code> を追加。</li>
-              <li>CLに既にWがあり、<strong>今回の方がコストが小さければ上書き更新</strong>。</li>
-            </ul>
-          </li>
-          <li><strong>SPTへ確定追加</strong>：CLの中で<strong>累積コストが最も小さいノード</strong>を1つ選び、SPTに確定追加（使った辺のコストを枝に記入）してCLから削除。②に戻る。</li>
-          <li>全ノードがSPTに入ったら完了！<strong>最後に辺の重み（リンク単体のコスト）と全ルータ番号の抜け漏れをチェック</strong>する。</li>
+          <li><strong>候補リスト更新</strong>：いま確定したノードから直接つながる未確定ノードWについて <code>ルートからの累積コスト</code> を計算。CLになければ追加、既にあって今回の方が小さければ上書き。</li>
+          <li><strong>SPTへ確定追加</strong>：CLの中で<strong>累積コスト最小のノード</strong>を1つ選び、SPTに確定追加してCLから削除。②に戻る。</li>
+          <li><strong>重要チェック</strong>：木構造の枝に<strong>リンク単体のコスト</strong>を必ず記入する！（R6で書き忘れ・書き間違いで減点あり）</li>
         </ol>
         <h4>LSA Type-1 の書き方（超簡単・得点源！）</h4>
-        <p>対象ルータ（<code>LSID</code>）から<strong>直接リンクでつながっている隣接ルータ</strong>（ダウンしたリンクは除く）をすべて挙げ、<code>Link ID</code>（隣接ルータ番号）と <code>Metric</code>（そのリンクのコスト）を表に書くだけ！</p>
+        <p>対象ルータ（<code>LSID</code>）から<strong>同じネットワーク（楕円）で直接つながっている隣接ルータ</strong>（ダウンしたリンクは除く）をすべて挙げ、<code>Link ID</code>（隣接ルータ番号）と <code>Metric</code>（そのネットワークのコスト）を表に書くだけ！</p>
       `
     }
   ],
