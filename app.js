@@ -87,7 +87,9 @@
 
   document.addEventListener('click', (e) => {
     const cloze = e.target.closest('.cloze');
-    if (cloze && document.body.classList.contains('redsheet-on')) {
+    if (!cloze) return;
+    const inDescRed = cloze.closest('#method-pane-desc.desc-redsheet');
+    if (document.body.classList.contains('redsheet-on') || inDescRed) {
       cloze.classList.toggle('revealed');
     }
   });
@@ -213,12 +215,17 @@
     `).join('');
 
     const descPane = document.getElementById('method-pane-desc');
+    descPane.classList.add('desc-redsheet');
     descPane.innerHTML = `
       <div class="exam-meta">
-        <span>R5〜R7の全記述問題＋A/D変換作図を網羅（全${window.METHODS_DATA.descriptiveList.length}問）</span>
         <div>
-          <button class="btn btn-sm btn-secondary" id="desc-show-all">模範解答をすべて表示</button>
-          <button class="btn btn-sm btn-secondary" id="desc-hide-all">すべて隠す</button>
+          <strong>記述・論述 赤シート暗記モード（全${window.METHODS_DATA.descriptiveList.length}問）</strong>
+          <p class="muted" style="margin-top:2px;">赤い部分をタップすると1つずつめくれます。白紙から思い出したい時は「全文を隠す」を使えます。</p>
+        </div>
+        <div class="desc-controls">
+          <button class="btn btn-sm btn-redsheet active" id="desc-redsheet-toggle" aria-pressed="true">赤シート：ON</button>
+          <button class="btn btn-sm btn-secondary" id="desc-reset-cloze">めくりをリセット</button>
+          <button class="btn btn-sm btn-secondary" id="desc-toggle-all-box">全文を隠す</button>
         </div>
       </div>
       ${window.METHODS_DATA.descriptiveList.map((d, idx) => `
@@ -230,22 +237,56 @@
           <div class="kw-tags">
             ${d.keywords.map(k => `<span class="kw-tag">${k}</span>`).join('')}
           </div>
-          <button class="ans-toggle" data-toggle-next>模範解答を表示</button>
-          <div class="ans-box">
-            <span class="ans-label">模範解答</span>
-            ${d.answer}
+          <div class="desc-answer-box open">
+            <div class="desc-answer-head">
+              <span class="ans-label">模範解答（赤字タップで確認）</span>
+              <button class="link-btn desc-card-hide" data-desc-hide>全文を隠す</button>
+            </div>
+            <div class="desc-answer-body">${d.answer}</div>
           </div>
         </div>
       `).join('')}
     `;
 
-    document.getElementById('desc-show-all').addEventListener('click', () => {
-      descPane.querySelectorAll('.ans-box').forEach(b => b.classList.add('open'));
-      descPane.querySelectorAll('.ans-toggle').forEach(b => b.textContent = '模範解答を隠す');
+    const descRedBtn = document.getElementById('desc-redsheet-toggle');
+    descRedBtn.addEventListener('click', () => {
+      const isOn = descPane.classList.toggle('desc-redsheet');
+      descRedBtn.classList.toggle('active', isOn);
+      descRedBtn.setAttribute('aria-pressed', String(isOn));
+      descRedBtn.textContent = isOn ? '赤シート：ON' : '赤シート：OFF';
+      if (!isOn) {
+        descPane.querySelectorAll('.cloze.revealed').forEach(el => el.classList.remove('revealed'));
+      }
     });
-    document.getElementById('desc-hide-all').addEventListener('click', () => {
-      descPane.querySelectorAll('.ans-box').forEach(b => b.classList.remove('open'));
-      descPane.querySelectorAll('.ans-toggle').forEach(b => b.textContent = '模範解答を表示');
+
+    document.getElementById('desc-reset-cloze').addEventListener('click', () => {
+      if (!descPane.classList.contains('desc-redsheet')) {
+        descPane.classList.add('desc-redsheet');
+        descRedBtn.classList.add('active');
+        descRedBtn.setAttribute('aria-pressed', 'true');
+        descRedBtn.textContent = '赤シート：ON';
+      }
+      descPane.querySelectorAll('.cloze.revealed').forEach(el => el.classList.remove('revealed'));
+    });
+
+    const toggleAllBtn = document.getElementById('desc-toggle-all-box');
+    let allHidden = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allHidden = !allHidden;
+      descPane.querySelectorAll('.desc-answer-box').forEach(box => {
+        box.classList.toggle('collapsed', allHidden);
+        const btn = box.querySelector('[data-desc-hide]');
+        if (btn) btn.textContent = allHidden ? '模範解答を表示' : '全文を隠す';
+      });
+      toggleAllBtn.textContent = allHidden ? '全文を表示' : '全文を隠す';
+    });
+
+    descPane.querySelectorAll('[data-desc-hide]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const box = btn.closest('.desc-answer-box');
+        const collapsed = box.classList.toggle('collapsed');
+        btn.textContent = collapsed ? '模範解答を表示' : '全文を隠す';
+      });
     });
 
     document.querySelectorAll('[data-method-tab]').forEach(btn => {

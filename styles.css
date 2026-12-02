@@ -602,15 +602,73 @@ code {
   transition: all 0.15s;
 }
 
-body.redsheet-on .cloze:not(.revealed) {
+body.redsheet-on .cloze:not(.revealed),
+#method-pane-desc.desc-redsheet .cloze:not(.revealed) {
   background: var(--cloze-hidden-bg);
   color: transparent;
   user-select: none;
 }
 
-body.redsheet-on .cloze:not(.revealed)::selection {
+body.redsheet-on .cloze:not(.revealed)::selection,
+#method-pane-desc.desc-redsheet .cloze:not(.revealed)::selection {
   background: transparent;
   color: transparent;
+}
+
+.desc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-redsheet {
+  background: var(--surface-alt);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-redsheet.active {
+  background: var(--err-bg);
+  border-color: var(--err-border);
+  color: var(--err-text);
+}
+
+.desc-answer-box {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.desc-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.desc-answer-head .ans-label {
+  margin-bottom: 0;
+  font-size: 12.5px;
+  color: var(--accent-text);
+}
+
+.desc-card-hide {
+  font-size: 12.5px;
+  text-decoration: none;
+}
+
+.desc-answer-box.collapsed .desc-answer-body {
+  display: none;
+}
+
+.desc-answer-box.collapsed .desc-answer-head {
+  margin-bottom: 0;
 }
 
 /* ==================== Callouts & Formula Boxes ==================== */
